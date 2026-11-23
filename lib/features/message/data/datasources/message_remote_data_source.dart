@@ -36,7 +36,10 @@ class MessageRemoteDataSourceImpl implements MessageRemoteDataSource {
 
   @override
   Future<List<ChatModel>> fetchChats(int page) async {
-    final response = await _apiClient.get('${ApiEndPoint.chats}?page=$page');
+    final response = await _apiClient.get(
+      ApiEndPoint.chats,
+      query: {'page': page},
+    );
 
     if (!response.isSuccess) {
       throw ApiException(response.statusCode, response.message);
@@ -52,7 +55,8 @@ class MessageRemoteDataSourceImpl implements MessageRemoteDataSource {
     required int page,
   }) async {
     final response = await _apiClient.get(
-      '${ApiEndPoint.messages}?chatId=$chatId&page=$page&limit=15',
+      ApiEndPoint.messages,
+      query: {'chatId': chatId, 'page': page, 'limit': 15},
     );
 
     if (!response.isSuccess) {

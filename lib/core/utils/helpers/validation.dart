@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../app/constants/app_string.dart';
 
-
 class AppValidation {
   AppValidation._();
 
@@ -10,7 +9,8 @@ class AppValidation {
   static final passRegExp = RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$');
 
   static String? required(String? value) {
-    if (value == null || value.trim().isEmpty) {
+    final v = value?.trim();
+    if (v == null || v.trim().isEmpty) {
       return AppString.thisFieldIsRequired;
     }
     return null;

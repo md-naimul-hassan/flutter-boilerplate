@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../app/constants/api_end_point.dart';
 import '../../../app/constants/app_images.dart';
 import '../../utils/logger.dart';
@@ -44,13 +45,32 @@ class CommonImage extends StatelessWidget {
     return Image.asset(defaultImage);
   }
 
+  /// Absolute URLs load only over HTTPS from [ApiEndPoint.trustedImageHosts];
+  /// relative paths resolve against [ApiEndPoint.imageUrl]. Anything else
+  /// returns `null`, so other users cannot make this client contact
+  /// arbitrary hosts.
+  static String? resolveImageUrl(String src) {
+    if (src.isEmpty) return null;
+    final uri = Uri.tryParse(src);
+    if (uri == null) return null;
+    if (uri.hasScheme) {
+      final trusted =
+          uri.scheme == 'https' &&
+          ApiEndPoint.trustedImageHosts.contains(uri.host);
+      return trusted ? src : null;
+    }
+    final path = src.startsWith('/') ? src : '/$src';
+    return '${ApiEndPoint.imageUrl}$path';
+  }
+
   Widget _buildNetworkImage() {
+    final imageUrl = resolveImageUrl(imageSrc);
+    if (imageUrl == null) return _buildErrorWidget();
+
     return CachedNetworkImage(
       height: size?.sp ?? height?.h,
       width: size?.sp ?? width?.w,
-      imageUrl: imageSrc.startsWith('http')
-          ? imageSrc
-          : '${ApiEndPoint.imageUrl}$imageSrc',
+      imageUrl: imageUrl,
       fit: fill,
       imageBuilder: (context, imageProvider) => Container(
         decoration: BoxDecoration(
