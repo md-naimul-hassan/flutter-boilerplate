@@ -40,11 +40,13 @@ Before starting, ensure you have:
 
 ## 🔑 3. Add Secrets to GitHub
 
-Run this command to generate the `KEYSTORE_BASE64` value (use the 📋 copy button in the top-right of this code block):
+Run this command to copy the `KEYSTORE_BASE64` value to your clipboard. It never writes the keystore into the repository:
 
 ```bash
-base64 -i android/app/upload-keystore.jks > .github/workflows/keystore_base64.txt
+base64 -i android/app/upload-keystore.jks | pbcopy
 ```
+
+> ⚠️ Never commit the keystore, its base64 form, `key.properties`, or the service-account JSON file. Paste them only into GitHub secrets. They are listed in `.gitignore`.
 
 Go to your Repo: **Settings > Secrets and variables > Actions > New repository secret**.
 

@@ -63,3 +63,7 @@ temp_interactive_push.bat
 *.b64
 key.properties
 .github/workflows/keystore_base64.txt
+*.mobileprovision
+*.pem
+*service-account*.json
+android/app/upload-keystore.jks

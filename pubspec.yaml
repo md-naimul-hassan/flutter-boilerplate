@@ -33,37 +33,35 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   dio: ^5.9.0
   pretty_dio_logger: ^1.4.0
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.2.3
-  google_fonts: ^6.3.3
+  google_fonts: ^9.0.0
   shared_preferences: ^2.5.4
   mime: ^2.0.0
 #  flutter_local_notifications: ^19.5.0
   socket_io_client: ^3.1.3
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.0.7
   intl_phone_field: ^3.2.0
   image_picker: ^1.2.1
-  pin_code_fields: ^8.0.1
+  pin_code_fields: ^10.1.2
   intl: ^0.20.2
-  flutter_html: ^3.0.0
-
 #  geocoding: ^4.0.0
 #  geolocator: ^14.0.2
 
   path: any
   logger: ^2.7.0
   flutter_bloc: ^9.1.1
-  go_router: ^17.3.0
+  go_router: ^18.1.4
   get_it: ^9.2.1
   equatable: ^3.0.0
   flutter_secure_storage: ^11.2.0
 
-# flutter_html 3.0.0 calls `matches` from html's query selector, removed after 0.15.6.
-dependency_overrides:
-  html: 0.15.6
+  material_ui: any
+  cupertino_ui: any
+  flutter_widget_from_html_core: ^0.17.4
 
 dev_dependencies:
   flutter_test:

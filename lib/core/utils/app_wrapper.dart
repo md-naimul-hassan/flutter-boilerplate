@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../error/error_handler.dart';
 import 'app_lifecycle_handler.dart';
 

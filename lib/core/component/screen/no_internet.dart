@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../app/router.dart';
 import '../../../app/constants/app_colors.dart';
 import '../../../app/constants/app_string.dart';

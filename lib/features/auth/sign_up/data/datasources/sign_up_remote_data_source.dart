@@ -34,7 +34,7 @@ class SignUpRemoteDataSourceImpl implements SignUpRemoteDataSource {
       body: {
         'name': name.trim(),
         'email': email.trim(),
-        'password': password.trim(),
+        'password': password,
       },
     );
 
