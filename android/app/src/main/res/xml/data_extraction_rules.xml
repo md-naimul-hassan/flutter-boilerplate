@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (API 31+). flutter_secure_storage data is encrypted with
+     Android Keystore keys, which are never backed up or transferred, so a
+     restored copy could not be decrypted. Exclude it; other app data keeps
+     the default backup behaviour. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfig.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageBackupStatus.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureSAlgorithm.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfig.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageBackupStatus.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureSAlgorithm.xml" />
+    </device-transfer>
+</data-extraction-rules>

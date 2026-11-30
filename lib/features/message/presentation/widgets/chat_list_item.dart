@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:untitled/utils/extensions/extension.dart';
-import '../../../../component/image/common_image.dart';
-import '../../../../component/text/common_text.dart';
-import '../../data/model/chat_list_model.dart';
+import '../../../../core/component/image/common_image.dart';
+import '../../../../core/component/text/common_text.dart';
+import '../../../../core/utils/extension.dart';
+import '../../domain/entities/chat_entity.dart';
 
 class ChatListItem extends StatelessWidget {
-  final ChatModel item;
+  final ChatEntity item;
 
   const ChatListItem({super.key, required this.item});
 

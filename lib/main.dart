@@ -1,36 +1,37 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:untitled/utils/log/global_log.dart';
-import 'app.dart';
-import 'config/dependency/dependency_injection.dart';
-import 'services/socket/socket_service.dart';
-import 'services/storage/storage_services.dart';
+import 'app/app.dart';
+import 'app/di.dart';
+import 'core/error/error_handler.dart';
+import 'core/services/socket/socket_service.dart';
+import 'core/storage/storage_services.dart';
 
-Future<void> main() async {
-  runZonedGuarded(() async {
-    WidgetsFlutterBinding.ensureInitialized();
-    FlutterError.onError = (d) => globalError(d.exception, d.stack);
-    runApp(const MyApp());
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await init();
-    });
-  }, (error, stack) => globalError(error, stack));
+void main() => runZonedGuarded(_startPoint, _reportUncaughtError);
+
+Future<void> _startPoint() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await _initialize();
+  FlutterError.onError = (e) => globalError(e.exception, e.stack);
+  runApp(const MyApp());
 }
 
-Future<void> init() async {
+void _reportUncaughtError(Object e, StackTrace s) => globalError(e, s);
+
+Future<void> _initialize() async {
   try {
-    final dI = DependencyInjection();
-    dI.dependencies();
     await Future.wait([
-      SystemChrome.setPreferredOrientations([.portraitUp, .portraitDown]),
+      SystemChrome.setPreferredOrientations(const [
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]),
       LocalStorage.init(),
     ]);
-
+    dependencyInjection();
     Future.delayed(const Duration(milliseconds: 300), () {
       SocketService.connect();
     });
-  } catch (e, stack) {
-    globalError(e, stack);
+  } catch (error, stackTrace) {
+    globalError(error, stackTrace);
   }
 }
