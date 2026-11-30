@@ -11,9 +11,7 @@ import '../../app/constants/api_end_point.dart';
 /// refresh/logout, account) are skipped entirely.
 PrettyDioLogger apiLog() {
   // `requestHeader` defaults to false; keep it off so tokens are never printed.
-  return PrettyDioLogger(
-    filter: (options, _) => !_isSensitive(options.path),
-  );
+  return PrettyDioLogger(filter: (options, _) => !_isSensitive(options.path));
 }
 
 bool _isSensitive(String path) {

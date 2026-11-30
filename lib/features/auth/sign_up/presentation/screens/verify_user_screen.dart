@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+
 import '../../../../../app/enum.dart';
 import '../../../../../app/router.dart';
 import '../../../../../app/di.dart';
@@ -22,6 +23,9 @@ class VerifyUserScreen extends StatefulWidget {
 class _VerifyUserScreenState extends State<VerifyUserScreen> {
   final _formKey = GlobalKey<FormState>();
   final _otpController = TextEditingController();
+  late final _pinController = PinInputController(
+    textController: _otpController,
+  );
 
   @override
   void initState() {
@@ -31,6 +35,7 @@ class _VerifyUserScreenState extends State<VerifyUserScreen> {
 
   @override
   void dispose() {
+    _pinController.dispose();
     _otpController.dispose();
     super.dispose();
   }
@@ -93,41 +98,32 @@ class _VerifyUserScreenState extends State<VerifyUserScreen> {
                       ),
                       Flexible(
                         flex: 0,
-                        child: PinCodeTextField(
-                          controller: _otpController,
-                          autoDisposeControllers: false,
-                          cursorColor: AppColors.black,
-                          appContext: context,
-                          autoFocus: true,
-                          pinTheme: PinTheme(
-                            shape: PinCodeFieldShape.box,
-                            borderRadius: BorderRadius.circular(16.r),
-                            fieldHeight: 60.h,
-                            fieldWidth: 60.w,
-                            activeFillColor: AppColors.transparent,
-                            selectedFillColor: AppColors.transparent,
-                            inactiveFillColor: AppColors.transparent,
-                            borderWidth: 0.5.w,
-                            selectedColor: AppColors.primaryColor,
-                            activeColor: AppColors.primaryColor,
-                            inactiveColor: AppColors.black,
-                          ),
+                        child: MaterialPinFormField(
+                          pinController: _pinController,
                           length: 6,
-                          keyboardType: TextInputType.number,
+                          autoFocus: true,
                           autovalidateMode: AutovalidateMode.onUnfocus,
-                          enableActiveFill: true,
                           validator: (value) {
-                            if (value != null && value.length == 6) {
-                              return null;
-                            }
+                            if (value != null && value.length == 6) return null;
                             return AppString.otpIsInValid;
                           },
-                          onChanged: (value) {
-                            if (value.length == 6) {
-                              context.read<SignUpBloc>().add(
-                                SignUpOtpSubmitted(_otpController.text),
-                              );
-                            }
+                          theme: MaterialPinTheme(
+                            borderRadius: BorderRadius.circular(16.r),
+                            cellSize: Size(60.w, 60.h),
+                            borderWidth: 0.5.w,
+                            focusedBorderWidth: 0.5.w,
+                            cursorColor: AppColors.black,
+                            borderColor: AppColors.black,
+                            focusedBorderColor: AppColors.primaryColor,
+                            filledBorderColor: AppColors.primaryColor,
+                            fillColor: AppColors.transparent,
+                            focusedFillColor: AppColors.transparent,
+                            filledFillColor: AppColors.transparent,
+                          ),
+                          onCompleted: (value) {
+                            context.read<SignUpBloc>().add(
+                              SignUpOtpSubmitted(_otpController.text),
+                            );
                           },
                           onSubmitted: (value) {
                             if (value.length == 6) {

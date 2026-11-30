@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -23,9 +24,13 @@ class VerifyScreen extends StatefulWidget {
 class _VerifyScreenState extends State<VerifyScreen> {
   final _formKey = GlobalKey<FormState>();
   final _otpController = TextEditingController();
+  late final _pinController = PinInputController(
+    textController: _otpController,
+  );
 
   @override
   void dispose() {
+    _pinController.dispose();
     _otpController.dispose();
     super.dispose();
   }
@@ -84,42 +89,33 @@ class _VerifyScreenState extends State<VerifyScreen> {
                       top: 100,
                       bottom: 60,
                     ),
-                    PinCodeTextField(
-                      appContext: context,
-                      controller: _otpController,
+                    MaterialPinFormField(
+                      pinController: _pinController,
                       length: 6,
                       autoFocus: true,
-                      keyboardType: TextInputType.number,
-                      autoDisposeControllers: false,
-                      cursorColor: AppColors.black,
                       validator: (value) {
                         if (value != null && value.length == 6) return null;
                         return AppString.otpIsInValid;
                       },
-                      pinTheme: PinTheme(
-                        shape: PinCodeFieldShape.box,
+                      theme: MaterialPinTheme(
                         borderRadius: BorderRadius.circular(8),
-                        fieldHeight: 60.h,
-                        fieldWidth: 60.w,
+                        cellSize: Size(60.w, 60.h),
                         borderWidth: 0.5.w,
-                        selectedColor: AppColors.primaryColor,
-                        activeColor: AppColors.primaryColor,
-                        inactiveColor: AppColors.black,
-                        activeFillColor: AppColors.transparent,
-                        selectedFillColor: AppColors.transparent,
-                        inactiveFillColor: AppColors.transparent,
+                        focusedBorderWidth: 0.5.w,
+                        cursorColor: AppColors.black,
+                        borderColor: AppColors.black,
+                        focusedBorderColor: AppColors.primaryColor,
+                        filledBorderColor: AppColors.primaryColor,
+                        fillColor: AppColors.transparent,
+                        focusedFillColor: AppColors.transparent,
+                        filledFillColor: AppColors.transparent,
                       ),
-                      enableActiveFill: true,
-                      onSubmitted: (value) {
-                        if (value.length == 6) {
-                          context.read<ForgotPasswordBloc>().add(
-                            ForgotVerifyOtpRequested(
-                              _otpController.text.trim(),
-                            ),
-                          );
-                        }
+                      onCompleted: (value) {
+                        context.read<ForgotPasswordBloc>().add(
+                          ForgotVerifyOtpRequested(_otpController.text.trim()),
+                        );
                       },
-                      onChanged: (value) {
+                      onSubmitted: (value) {
                         if (value.length == 6) {
                           context.read<ForgotPasswordBloc>().add(
                             ForgotVerifyOtpRequested(

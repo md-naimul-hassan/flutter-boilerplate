@@ -1,6 +1,8 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import 'app/app.dart';
 import 'app/di.dart';
 import 'core/error/error_handler.dart';

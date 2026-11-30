@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../app/di.dart';
 import '../../../../app/constants/app_string.dart';
 import '../../../../app/enum.dart';
@@ -37,7 +38,12 @@ class TermsOfServicesScreen extends StatelessWidget {
             ),
             ApiStatus.success => SingleChildScrollView(
               padding: .symmetric(vertical: 24.h, horizontal: 20.w),
-              child: Html(data: state.data.content),
+              child: HtmlWidget(
+                state.data.content,
+                // Links in remote HTML are never opened. If link support is
+                // added later, allow only `https` and `mailto` schemes here.
+                onTapUrl: (_) => true,
+              ),
             ),
           },
         ),
