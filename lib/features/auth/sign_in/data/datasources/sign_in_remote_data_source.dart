@@ -22,7 +22,7 @@ class SignInRemoteDataSourceImpl implements SignInRemoteDataSource {
   }) async {
     final response = await _apiClient.post(
       ApiEndPoint.signIn,
-      body: {'email': email.trim(), 'password': password.trim()},
+      body: {'email': email.trim(), 'password': password},
     );
 
     if (!response.isSuccess) {

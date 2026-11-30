@@ -12,16 +12,31 @@ class SocketService {
   /// Socket connection state
   static bool get isConnected => _socket?.connected ?? false;
 
+  /// Access token the current socket authenticated with.
+  static String _authToken = '';
+
   /// ================= CONNECT =================
+  /// Connects only for a logged-in user and authenticates the handshake with
+  /// the access token. The server must verify it and derive the user from it.
   static void connect() {
-    if (isConnected) return;
+    final token = LocalStorage.token;
+    if (!LocalStorage.isLogin || token.isEmpty) {
+      logInfo('Socket not connected: no active session');
+      return;
+    }
+    if (_socket != null && _authToken == token) return;
+    if (_socket != null) disconnect();
+
     logInfo('🔌 Initializing socket connection');
+    _authToken = token;
 
     _socket = io(
       ApiEndPoint.socketUrl,
       OptionBuilder()
           .setTransports(['websocket'])
-          .enableAutoConnect()
+          .setAuth({'token': token})
+          .setExtraHeaders({'Authorization': 'Bearer $token'})
+          .disableAutoConnect()
           .enableReconnection()
           .setReconnectionAttempts(5) // max 5 retries
           .setReconnectionDelay(2000) // 2 sec
@@ -33,6 +48,14 @@ class SocketService {
     _registerUserNotificationListener();
 
     _socket?.connect();
+  }
+
+  /// Re-authenticates after the access token changed (e.g. a refresh), so
+  /// the socket never keeps using an old or revoked token.
+  static void onTokenChanged() {
+    if (_socket == null || _authToken == LocalStorage.token) return;
+    disconnect();
+    connect();
   }
 
   /// ================= CORE LISTENERS =================
@@ -125,8 +148,10 @@ class SocketService {
     logInfo('🔌 Socket disconnected manually');
     socket
       ..clearListeners()
-      ..disconnect();
+      ..disconnect()
+      ..dispose();
     _socket = null;
+    _authToken = '';
   }
 
   /// ================= INTERNAL =================

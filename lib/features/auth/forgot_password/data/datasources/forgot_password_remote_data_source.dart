@@ -46,7 +46,7 @@ class ForgotPasswordRemoteDataSourceImpl
       throw ApiException(response.statusCode, response.message);
     }
 
-    final  data = response.data['data'] ;
+    final data = response.data['data'];
     return data ?? '';
   }
 
@@ -62,8 +62,8 @@ class ForgotPasswordRemoteDataSourceImpl
       headers: {'Forget-password': 'Forget-password $token'},
       body: {
         'email': email.trim(),
-        'password': password.trim(),
-        'confirmPassword': confirmPassword.trim(),
+        'password': password,
+        'confirmPassword': confirmPassword,
       },
     );
 

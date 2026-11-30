@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart' as sdk;
 import 'package:intl_phone_field/countries.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
+
 import '../../../app/constants/app_colors.dart';
 import '../../../app/constants/app_string.dart';
-
 
 class CommonPhoneNumberTextFiled extends StatelessWidget {
   const CommonPhoneNumberTextFiled({
@@ -20,31 +21,31 @@ class CommonPhoneNumberTextFiled extends StatelessWidget {
     return IntlPhoneField(
       controller: controller,
       onCountryChanged: countryChange,
-      decoration: const InputDecoration(
+      decoration:  const sdk.InputDecoration(
         hintText: AppString.phoneNumber,
         fillColor: AppColors.filledColor,
         filled: true,
-        disabledBorder: OutlineInputBorder(
+        disabledBorder: sdk.OutlineInputBorder(
           borderSide: .none,
           borderRadius: .all(.circular(8)),
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder: sdk.OutlineInputBorder(
           borderSide: .none,
           borderRadius: .all(.circular(8)),
         ),
-        focusedBorder: OutlineInputBorder(
+        focusedBorder: sdk.OutlineInputBorder(
           borderSide: .none,
           borderRadius: .all(.circular(8)),
         ),
-        errorBorder: OutlineInputBorder(
+        errorBorder: sdk.OutlineInputBorder(
           borderSide: .none,
           borderRadius: .all(.circular(8)),
         ),
-        focusedErrorBorder: OutlineInputBorder(
+        focusedErrorBorder: sdk.OutlineInputBorder(
           borderSide: .none,
           borderRadius: .all(.circular(8)),
         ),
-        border: OutlineInputBorder(
+        border: sdk.OutlineInputBorder(
           borderSide: .none,
           borderRadius: .all(.circular(8)),
         ),

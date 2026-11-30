@@ -2,3 +2,4 @@
 -keep class com.dexterous.** { *; }
 -keep class okhttp3.** { *; }
 -keep class retrofit2.** { *; }
+-dontwarn com.google.android.play.core.**

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../app/constants/app_colors.dart';
 import '../text/common_text.dart';
 
@@ -109,7 +110,10 @@ class _CommonTextFieldState extends State<CommonTextField> {
         errorBorder: _buildBorder(),
         hintText: widget.hintText,
         labelText: widget.labelText,
-        hintStyle: GoogleFonts.roboto(fontSize: 14, color: widget.hintTextColor),
+        hintStyle: GoogleFonts.roboto(
+          fontSize: 14,
+          color: widget.hintTextColor,
+        ),
         labelStyle: GoogleFonts.roboto(
           fontSize: 14,
           color: widget.labelTextColor,

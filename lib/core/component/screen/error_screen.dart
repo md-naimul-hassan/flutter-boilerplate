@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../app/constants/app_colors.dart';
 import '../../../app/constants/app_string.dart';
 import '../../utils/extension.dart';
-
 
 class ErrorScreen extends StatelessWidget {
   const ErrorScreen({super.key, required this.onTap});

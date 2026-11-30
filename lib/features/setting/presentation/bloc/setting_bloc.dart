@@ -21,8 +21,9 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
   ) async {
     emit(state.copyWith(status: ApiStatus.loading));
 
-    final password = event.password.trim();
-    if (password.isEmpty) {
+    // Passwords are sent exactly as typed; only reject an all-blank entry.
+    final password = event.password;
+    if (password.trim().isEmpty) {
       emit(
         state.copyWith(status: ApiStatus.failure, message: 'Password required'),
       );

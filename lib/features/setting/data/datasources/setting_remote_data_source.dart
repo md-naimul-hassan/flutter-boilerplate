@@ -20,7 +20,7 @@ class SettingRemoteDataSourceImpl implements SettingRemoteDataSource {
   Future<void> deleteAccount(String password) async {
     final response = await _apiClient.delete(
       ApiEndPoint.user,
-      body: {'password': password.trim()},
+      body: {'password': password},
     );
 
     if (!response.isSuccess) {

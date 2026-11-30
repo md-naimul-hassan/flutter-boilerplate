@@ -43,7 +43,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     final result = await _signUp(
       name: event.name.trim(),
       email: event.email.trim(),
-      password: event.password.trim(),
+      password: event.password,
     );
 
     switch (result) {
