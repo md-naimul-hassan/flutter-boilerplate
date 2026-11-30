@@ -8,6 +8,7 @@ import 'services/socket/socket_service.dart';
 import 'services/storage/storage_services.dart';
 
 Future<void> main() async {
+  
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
     FlutterError.onError = (d) => globalError(d.exception, d.stack);
