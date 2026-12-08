@@ -52,11 +52,7 @@ temp_interactive_push.bat
 
 
 /.github/workflows/keystore_base64.txt
-/.env
 
-.env
-.env.*
-**/.env
 *.jks
 *.keystore
 *.p12
@@ -67,3 +63,5 @@ key.properties
 *.pem
 *service-account*.json
 android/app/upload-keystore.jks
+config.bat
+node_modules
