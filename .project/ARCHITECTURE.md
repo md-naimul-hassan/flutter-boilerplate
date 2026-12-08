@@ -156,16 +156,7 @@ sl.registerLazySingleton(() => FlowBloc(...));        // shared across a multi-s
 - Raw API shapes that do not map 1:1 to an entity (e.g. `MessageModel`) stay data-only
   and are mapped to an entity in the repository.
 
-
-## New Feature guide References 
-
-@.architecture/new-feature-guide.md
-See also: [New feature guide](./new-feature-guide.md)
-
-
-
-
-##
+  
 
 
 

@@ -97,3 +97,7 @@ gradle.taskGraph.whenReady {
         )
     }
 }
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
